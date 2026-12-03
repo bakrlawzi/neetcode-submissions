@@ -1,14 +1,12 @@
-from collections import defaultdict
+from collections import Counter
 class Solution:
     def hasDuplicate(self, nums: List[int]) -> bool:
-        count_hash = defaultdict(int)
-        for i in range(len(nums)):
-            if nums[i] not in count_hash:
-                count_hash[nums[i]] +=1
-            else:
+        repeated_value_dict =  Counter(nums)
+        for key,value in repeated_value_dict.items():
+            if value>1:
                 return True
-        print(count_hash)
         return False
+
     
 
         
